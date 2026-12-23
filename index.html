@@ -31,7 +31,8 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "Noto Sans TC", sans-serif;
       color: var(--text);
       background:
         radial-gradient(circle at top left, #fffaf2 0, transparent 35%),
@@ -59,6 +60,7 @@
         opacity: 0;
         transform: translateY(8px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -71,16 +73,16 @@
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.65);
       border-radius: var(--radius);
+      padding: 36px;
       box-shadow: var(--shadow);
-      padding: 32px;
       margin-bottom: 24px;
     }
 
     h1 {
+      font-size: clamp(32px, 7vw, 58px);
       margin: 0;
-      font-size: clamp(36px, 8vw, 72px);
       letter-spacing: -0.04em;
-      line-height: 1;
+      line-height: 1.2;
     }
 
     h2 {
@@ -102,6 +104,19 @@
       line-height: 1.9;
     }
 
+    .period {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 18px;
+      background: #eee5d9;
+      color: var(--accent-dark);
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* Calendar */
+
     .calendar-card {
       background: rgba(255, 255, 255, 0.72);
       border-radius: 24px;
@@ -114,7 +129,8 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 18px;
     }
 
@@ -130,21 +146,21 @@
 
     .calendar {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 8px;
     }
 
     .weekday,
     .day {
-      min-height: 72px;
+      min-height: 82px;
       border-radius: 16px;
-      padding: 8px;
-      background: rgba(255, 255, 255, 0.55);
+      padding: 8px 4px;
+      background: rgba(255, 255, 255, 0.65);
+      text-align: center;
     }
 
     .weekday {
       min-height: auto;
-      text-align: center;
       font-weight: 700;
       color: var(--accent-dark);
       background: transparent;
@@ -156,107 +172,165 @@
 
     .date {
       font-weight: 800;
-      font-size: 15px;
+      font-size: 16px;
       margin-bottom: 6px;
     }
 
+    .january {
+      background: #f4ede3;
+    }
+
     .watering {
-      background: linear-gradient(145deg, rgba(143, 182, 201, 0.42), rgba(125, 155, 118, 0.35));
+      background: linear-gradient(
+        145deg,
+        rgba(143, 182, 201, 0.42),
+        rgba(125, 155, 118, 0.35)
+      );
       border: 1px solid rgba(125, 155, 118, 0.35);
     }
 
-    .plants {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      font-size: 11px;
-      line-height: 1.4;
+    .special {
+      background: #f4d8c8;
+      border: 1px solid #e9c4ae;
     }
 
-    .tag {
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--accent-dark);
-      border-radius: 999px;
-      padding: 3px 7px;
-      white-space: nowrap;
+    .day-label {
+      color: #42694e;
+      font-size: 13px;
+      font-weight: 700;
     }
+
+    .special .day-label {
+      color: #93634b;
+    }
+
+    .day-icon {
+      font-size: 20px;
+      margin-bottom: 3px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 5px;
+    }
+
+    .notice {
+      background: #edf1e8;
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 20px;
+      line-height: 1.9;
+      color: #4d6347;
+      font-size: 16px;
+    }
+
+    .notice strong {
+      color: #365331;
+    }
+
+    .weather-note {
+      background: #f5eee5;
+      padding: 16px 18px;
+      border-radius: 18px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* Buttons */
 
     .nav-buttons {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      position: sticky;
-      bottom: 16px;
-      z-index: 10;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
     }
 
     button {
-      border: 0;
-      border-radius: 999px;
-      padding: 14px 16px;
-      font-size: 16px;
-      font-weight: 700;
+      appearance: none;
+      border: none;
+      border-radius: 20px;
+      padding: 20px;
+      background: var(--accent);
       color: white;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      box-shadow: 0 10px 24px rgba(85, 59, 40, 0.22);
+      font-size: 20px;
+      font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: 0.2s ease;
+      box-shadow: 0 8px 20px rgba(74, 54, 39, 0.12);
     }
 
     button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(85, 59, 40, 0.28);
+      background: var(--accent-dark);
+      transform: translateY(-3px);
+    }
+
+    button:active {
+      transform: scale(0.97);
     }
 
     .back-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       background: rgba(255, 255, 255, 0.75);
       color: var(--accent-dark);
-      box-shadow: none;
-      border: 1px solid rgba(111, 79, 56, 0.15);
+      padding: 12px 20px;
+      font-size: 16px;
     }
+
+    .back-button:hover {
+      background: white;
+    }
+
+    /* Plant Information */
 
     .photo-box {
       width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 26px;
-      border: 2px dashed rgba(111, 79, 56, 0.28);
-      background:
-        linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
-        repeating-linear-gradient(
-          45deg,
-          rgba(125, 155, 118, 0.13),
-          rgba(125, 155, 118, 0.13) 10px,
-          rgba(143, 107, 79, 0.08) 10px,
-          rgba(143, 107, 79, 0.08) 20px
-        );
-      display: grid;
-      place-items: center;
-      text-align: center;
-      color: var(--muted);
+      min-height: 260px;
       margin-bottom: 24px;
+      border-radius: 22px;
       overflow: hidden;
+      background: #e9e5d9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .photo-box img {
       width: 100%;
-      height: 100%;
+      max-height: 500px;
       object-fit: cover;
-      display: none;
+      display: block;
     }
 
     .photo-placeholder {
-      padding: 24px;
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 20px;
       line-height: 1.8;
     }
 
     .info-list {
       display: grid;
-      gap: 14px;
-      margin-top: 20px;
+      gap: 12px;
     }
 
     .info-item {
@@ -270,277 +344,617 @@
     .plant-note {
       color: var(--muted);
       margin-top: 20px;
-      line-height: 1.8;
+      line-height: 1.9;
+      font-size: 17px;
     }
+
+    .footer {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 16px 0 30px;
+    }
+
+    /* Mobile */
 
     @media (max-width: 720px) {
       body {
-        padding: 16px;
+        padding: 14px;
       }
 
       .hero,
-      .plant-card,
-      .calendar-card {
+      .plant-card {
         padding: 22px;
         border-radius: 24px;
       }
 
+      .calendar-card {
+        padding: 18px 12px;
+      }
+
+      .calendar-title h3 {
+        font-size: 22px;
+      }
+
       .calendar {
-        gap: 5px;
+        gap: 4px;
       }
 
-      .weekday,
       .day {
-        min-height: 64px;
+        min-height: 66px;
         border-radius: 12px;
-        padding: 6px;
+        padding: 6px 0;
       }
 
-      .plants {
-        font-size: 10px;
+      .weekday {
+        min-height: auto;
+        padding: 6px 0;
+        font-size: 14px;
       }
 
-      .tag {
-        padding: 2px 5px;
+      .date {
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+
+      .day-icon {
+        font-size: 16px;
+      }
+
+      .day-label {
+        font-size: 11px;
+      }
+
+      .intro {
+        font-size: 17px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      .notice {
+        font-size: 14px;
+        padding: 14px;
+      }
+
+      .weather-note {
+        font-size: 14px;
       }
 
       .nav-buttons {
-        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
       }
 
       button {
-        font-size: 15px;
-        padding: 13px 14px;
+        font-size: 16px;
+        padding: 16px 8px;
+      }
+
+      .info-item {
+        font-size: 17px;
+      }
+
+      .plant-note {
+        font-size: 16px;
       }
     }
   </style>
 </head>
 
 <body>
+
   <main class="app">
 
+    <!-- 首頁 -->
+
     <section id="home" class="page active">
+
       <div class="hero">
-        <h1>植物托育手冊</h1>
+
+        <h1>植物托育手冊 🌱</h1>
 
         <div class="subtitle">
           👤 飼主：小郭<br />
           👤 代理飼主：酸
         </div>
 
+        <div class="period">
+          ✈️ 2026/12/19 – 2027/01/17
+        </div>
+
         <div class="intro">
-          因為小郭要去德兩周✈️<br />
-          謝謝酸願意當這四個植物小朋友們的代理飼主🤝<br />
+          因為小郭要去墨西哥出差一個月✈️<br />
+          謝謝酸願意當這兩個植物小朋友的代理飼主🤝<br />
           就麻煩酸幫忙照顧他們了！🥺
         </div>
+
       </div>
+
+      <!-- 澆水日曆 -->
 
       <div class="calendar-card">
+
         <div class="calendar-title">
-          <h3>2026 / 07 澆水日曆</h3>
-          <span>有標示的日子要澆水 💧</span>
+          <h3>🗓️ 冬季澆水日曆</h3>
+          <span>2026 DEC — 2027 JAN</span>
         </div>
 
-        <div class="calendar">
-          <div class="weekday">日</div>
-          <div class="weekday">一</div>
-          <div class="weekday">二</div>
-          <div class="weekday">三</div>
-          <div class="weekday">四</div>
-          <div class="weekday">五</div>
-          <div class="weekday">六</div>
+        <div class="calendar" id="calendar"></div>
 
-          <div class="day empty"></div>
-          <div class="day empty"></div>
-          <div class="day empty"></div>
+        <div class="legend">
 
-          <div class="day"><div class="date">1</div></div>
-          <div class="day"><div class="date">2</div></div>
-          <div class="day"><div class="date">3</div></div>
-          <div class="day"><div class="date">4</div></div>
-
-          <div class="day"><div class="date">5</div></div>
-          <div class="day"><div class="date">6</div></div>
-          <div class="day"><div class="date">7</div></div>
-          <div class="day"><div class="date">8</div></div>
-          <div class="day"><div class="date">9</div></div>
-          <div class="day"><div class="date">10</div></div>
-
-          <div class="day watering">
-            <div class="date">11 💧</div>
-            <div class="plants">
-              <span class="tag">羅勒</span>
-              <span class="tag">九層塔</span>
+          <div class="legend-item">
+            <div
+              class="legend-color"
+              style="background:#d1e2da;">
             </div>
+            檢查盆土／需要時澆水
           </div>
 
-          <div class="day"><div class="date">12</div></div>
-          <div class="day"><div class="date">13</div></div>
-          <div class="day"><div class="date">14</div></div>
-
-          <div class="day watering">
-            <div class="date">15 💧</div>
-            <div class="plants">
-              <span class="tag">羅勒</span>
-              <span class="tag">九層塔</span>
-              <span class="tag">迷迭香</span>
-              <span class="tag">日本小豆樹</span>
+          <div class="legend-item">
+            <div
+              class="legend-color"
+              style="background:#f4d8c8;">
             </div>
+            小郭出發／回家
           </div>
 
-          <div class="day"><div class="date">16</div></div>
-          <div class="day"><div class="date">17</div></div>
-          <div class="day"><div class="date">18</div></div>
-
-          <div class="day watering">
-            <div class="date">19 💧</div>
-            <div class="plants">
-              <span class="tag">羅勒</span>
-              <span class="tag">九層塔</span>
-            </div>
-          </div>
-
-          <div class="day"><div class="date">20</div></div>
-          <div class="day"><div class="date">21</div></div>
-          <div class="day"><div class="date">22</div></div>
-          <div class="day"><div class="date">23</div></div>
-          <div class="day"><div class="date">24</div></div>
-          <div class="day"><div class="date">25</div></div>
-          <div class="day"><div class="date">26</div></div>
-          <div class="day"><div class="date">27</div></div>
-          <div class="day"><div class="date">28</div></div>
-          <div class="day"><div class="date">29</div></div>
-          <div class="day"><div class="date">30</div></div>
-          <div class="day"><div class="date">31</div></div>
         </div>
+
+        <div class="notice">
+
+          <strong>💌 飼主的小小叮嚀</strong><br /><br />
+
+          小郭已經在 12/18 幫他們喝過水了！<br />
+          最近台北又濕又冷，兩位小朋友都不太口渴。<br /><br />
+
+          🫳 有標記的日子請幫忙摸摸土。<br />
+          💧 土乾了才需要澆水。<br />
+          🌧️ 土還濕就跳過，隔兩天再確認。<br />
+          🪴 兩盆可以分開澆水。<br />
+          ☀️ 如果連續出太陽，可以提早檢查。<br /><br />
+
+          <strong>
+            不要因為太愛他們就一直給他們喝水，
+            他們真的會死掉🥹
+          </strong>
+
+        </div>
+
+        <div class="weather-note">
+
+          <strong>❄️ 冬季照顧注意事項</strong><br /><br />
+
+          12/25–12/26 預計降溫及降雨，
+          12/27 起天氣逐漸轉乾。<br /><br />
+
+          冬天盆土乾得比較慢，
+          建議白天澆水，並保持環境通風。<br /><br />
+
+          澆水時沿著盆土慢慢澆，
+          盆底開始滴水就可以停止，
+          記得倒掉托盤裡的積水！<br /><br />
+
+          <small>
+            天氣資訊更新於 2026/12/23，
+            1 月依實際天氣及盆土乾濕調整。
+          </small>
+
+        </div>
+
       </div>
+
+      <!-- 植物選單 -->
 
       <div class="nav-buttons">
-        <button onclick="showPage('adzuki')">日本小豆樹</button>
-        <button onclick="showPage('rosemary')">迷迭香</button>
-        <button onclick="showPage('basil')">羅勒</button>
-        <button onclick="showPage('thai-basil')">九層塔</button>
+
+        <button onclick="showPage('adzuki')">
+          🌳 日本小豆樹
+        </button>
+
+        <button onclick="showPage('rosemary')">
+          🌿 迷迭香
+        </button>
+
       </div>
+
+      <div class="footer">
+        Made with love by 小郭 ♡
+      </div>
+
     </section>
 
-    <section id="basil" class="page">
-      <button class="back-button" onclick="showPage('home')">← 回首頁</button>
-
-      <div class="plant-card">
-        <div class="photo-box">
-          <img src="images/basil.jpg" alt="羅勒照片" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" />
-          <div class="photo-placeholder">
-            📷 羅勒照片區<br />
-            把照片放到 <strong>images/basil.jpg</strong>
-          </div>
-        </div>
-
-        <h2>Name：羅勒</h2>
-
-        <div class="info-list">
-          <div class="info-item">🏷️ 愛喝水的朋朋 組</div>
-          <div class="info-item">🧠 ENFP</div>
-          <div class="info-item">💧 300 ml</div>
-          <div class="info-item">📅 每 3 天（7/11、7/15、7/19）</div>
-        </div>
-
-        <p class="plant-note">
-          飼主備忘錄：澆水時可以慢慢倒，讓土均勻喝到水，很喜歡曬太陽，葉子垂垂的、土乾乾的就代表想要喝水了
-        </p>
-      </div>
-    </section>
-
-    <section id="thai-basil" class="page">
-      <button class="back-button" onclick="showPage('home')">← 回首頁</button>
-
-      <div class="plant-card">
-        <div class="photo-box">
-          <img src="images/thai-basil.jpg" alt="九層塔照片" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" />
-          <div class="photo-placeholder">
-            📷 九層塔照片區<br />
-            把照片放到 <strong>images/thai-basil.jpg</strong>
-          </div>
-        </div>
-
-        <h2>Name：九層塔</h2>
-
-        <div class="info-list">
-          <div class="info-item">🏷️ 愛喝水的朋朋 組</div>
-          <div class="info-item">🧠 ESFP</div>
-          <div class="info-item">💧 300 ml</div>
-          <div class="info-item">📅 每 3 天（7/11、7/15、7/19）</div>
-        </div>
-
-        <p class="plant-note">
-          飼主備忘錄：九層塔也是愛喝水的小朋友，很喜歡曬太陽長大超快，葉子垂垂的、土乾乾的就代表想要喝水了
-        </p>
-      </div>
-    </section>
+    <!-- 迷迭香 -->
 
     <section id="rosemary" class="page">
-      <button class="back-button" onclick="showPage('home')">← 回首頁</button>
+
+      <button
+        class="back-button"
+        onclick="showPage('home')">
+        ← 回首頁
+      </button>
 
       <div class="plant-card">
+
         <div class="photo-box">
-          <img src="images/rosemary.jpg" alt="迷迭香照片" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" />
+
+          <img
+            src="images/rosemary.jpg"
+            alt="迷迭香照片"
+            onerror="
+              this.style.display='none';
+              this.nextElementSibling.style.display='block';
+            "
+          />
+
           <div class="photo-placeholder">
             📷 迷迭香照片區<br />
-            把照片放到 <strong>images/rosemary.jpg</strong>
+            把照片放到 
+            <strong>images/rosemary.jpg</strong>
           </div>
+
         </div>
 
         <h2>Name：迷迭香</h2>
 
         <div class="info-list">
-          <div class="info-item">🏷️ Chill Guy 少水佛系 組</div>
-          <div class="info-item">🧠 INTJ</div>
-          <div class="info-item">💧 200 ml</div>
-          <div class="info-item">📅 每 7 天（7/15）</div>
+
+          <div class="info-item">
+            🏷️ Chill Guy 少水佛系組
+          </div>
+
+          <div class="info-item">
+            🧠 INTJ
+          </div>
+
+          <div class="info-item">
+            💧 土下約 3 公分乾了再澆
+          </div>
+
+          <div class="info-item">
+            📅 請參考首頁澆水日曆
+          </div>
+
+          <div class="info-item">
+            ☀️ 喜歡曬太陽、通風良好
+          </div>
+
+          <div class="info-item">
+            🚫 討厭積水、長期潮濕
+          </div>
+
         </div>
 
         <p class="plant-note">
-          飼主備忘錄：迷迭香比較怕太濕，喜歡乾乾的土，喜歡曬太陽
+
+          <strong>📝 飼主備忘錄</strong><br /><br />
+
+          迷迭香是個比較獨立的小朋友，
+          喜歡曬太陽，也很怕太濕。<br /><br />
+
+          可以用手指伸進土裡約 3 公分，
+          如果摸起來還有濕氣，
+          就讓他繼續享受自己的獨處時光。<br /><br />
+
+          冬天不需要頻繁澆水，
+          但也不要讓整盆土完全乾透太久。<br /><br />
+
+          他需要的是陽光和自由，
+          請不要給他過多的愛🥹
+
         </p>
+
       </div>
+
     </section>
 
+    <!-- 日本小豆樹 -->
+
     <section id="adzuki" class="page">
-      <button class="back-button" onclick="showPage('home')">← 回首頁</button>
+
+      <button
+        class="back-button"
+        onclick="showPage('home')">
+        ← 回首頁
+      </button>
 
       <div class="plant-card">
+
         <div class="photo-box">
-          <img src="images/adzuki.jpg" alt="日本小豆樹照片" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" />
+
+          <img
+            src="images/adzuki.jpg"
+            alt="日本小豆樹照片"
+            onerror="
+              this.style.display='none';
+              this.nextElementSibling.style.display='block';
+            "
+          />
+
           <div class="photo-placeholder">
             📷 日本小豆樹照片區<br />
-            把照片放到 <strong>images/adzuki.jpg</strong>
+            把照片放到
+            <strong>images/adzuki.jpg</strong>
           </div>
+
         </div>
 
         <h2>Name：日本小豆樹</h2>
 
         <div class="info-list">
-          <div class="info-item">🏷️ Chill Guy 少水佛系 組</div>
-          <div class="info-item">🧠 INTJ</div>
-          <div class="info-item">💧 200 ml</div>
-          <div class="info-item">📅 每 7 天（7/15）</div>
+
+          <div class="info-item">
+            🏷️ Chill Guy 少水佛系組
+          </div>
+
+          <div class="info-item">
+            🧠 INTJ
+          </div>
+
+          <div class="info-item">
+            💧 表土乾、盆變輕再澆水
+          </div>
+
+          <div class="info-item">
+            📅 請參考首頁澆水日曆
+          </div>
+
+          <div class="info-item">
+            🌤️ 喜歡明亮的間接陽光
+          </div>
+
+          <div class="info-item">
+            💤 晚上會自己睡覺
+          </div>
+
         </div>
 
         <p class="plant-note">
-          飼主備忘錄：小豆樹喜歡乾爽的土，窗邊間接陽光通風即可，晚上跟清晨的時候葉子會合起來所以不需要擔心他
+
+          <strong>📝 飼主備忘錄</strong><br /><br />
+
+          小豆樹喜歡乾爽、通風的環境，
+          放在窗邊有間接陽光的地方就可以了。<br /><br />
+
+          最近天氣很冷，
+          請避免讓他直接吹到冷風。<br /><br />
+
+          晚上跟清晨的時候，
+          葉子會自己合起來，
+          那是因為他在睡覺，
+          完全不用擔心他！<br /><br />
+
+          如果白天也一直閉著葉子，
+          再幫忙確認一下盆土是不是太乾了。<br /><br />
+
+          他只是個作息比飼主正常的小朋友😴
+
         </p>
+
       </div>
+
     </section>
+
   </main>
 
   <script>
+
+    // ========================================
+    // 植物托育期間設定
+    // ========================================
+
+    const startDate = new Date(2026, 11, 19);
+    const endDate = new Date(2027, 0, 17);
+
+    // 需要檢查盆土的日期
+    // 未來只要修改這個清單即可
+
+    const wateringDates = [
+      "2026-12-24",
+      "2026-12-28",
+      "2027-01-01",
+      "2027-01-05",
+      "2027-01-09",
+      "2027-01-13",
+      "2027-01-17"
+    ];
+
+    // 特殊日期
+
+    const specialDates = {
+      "2026-12-19": {
+        icon: "✈️",
+        text: "出發"
+      },
+
+      "2027-01-17": {
+        icon: "🏠",
+        text: "回家"
+      }
+    };
+
+    // ========================================
+    // 日期格式轉換
+    // ========================================
+
+    function formatDate(date) {
+
+      const year = date.getFullYear();
+
+      const month = String(
+        date.getMonth() + 1
+      ).padStart(2, "0");
+
+      const day = String(
+        date.getDate()
+      ).padStart(2, "0");
+
+      return `${year}-${month}-${day}`;
+    }
+
+    // ========================================
+    // 自動產生跨年度日曆
+    // ========================================
+
+    function generateCalendar() {
+
+      const calendar = document.getElementById("calendar");
+
+      calendar.innerHTML = "";
+
+      const weekdays = [
+        "日", "一", "二", "三", "四", "五", "六"
+      ];
+
+      // 產生星期標題
+
+      weekdays.forEach(function (weekday) {
+
+        const element = document.createElement("div");
+
+        element.className = "weekday";
+        element.textContent = weekday;
+
+        calendar.appendChild(element);
+
+      });
+
+      // 補上第一週前面的空白
+
+      for (let i = 0; i < startDate.getDay(); i++) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "day empty";
+
+        calendar.appendChild(empty);
+
+      }
+
+      // 從 2026/12/19 產生到 2027/01/17
+
+      const currentDate = new Date(startDate);
+
+      while (currentDate <= endDate) {
+
+        const dateString = formatDate(currentDate);
+
+        const month = currentDate.getMonth() + 1;
+        const day = currentDate.getDate();
+
+        const dayElement = document.createElement("div");
+
+        dayElement.className = "day";
+
+        // 一月份使用不同背景色
+
+        if (month === 1) {
+          dayElement.classList.add("january");
+        }
+
+        // 顯示日期
+
+        const dateElement = document.createElement("div");
+
+        dateElement.className = "date";
+
+        dateElement.textContent = `${month}/${day}`;
+
+        dayElement.appendChild(dateElement);
+
+        // 判斷是否為澆水檢查日
+
+        const isWatering = wateringDates.includes(dateString);
+
+        // 判斷是否為特殊日期
+
+        const special = specialDates[dateString];
+
+        if (special) {
+
+          dayElement.classList.add("special");
+
+          const icon = document.createElement("div");
+
+          icon.className = "day-icon";
+          icon.textContent = special.icon;
+
+          dayElement.appendChild(icon);
+
+          const label = document.createElement("div");
+
+          label.className = "day-label";
+          label.textContent = special.text;
+
+          dayElement.appendChild(label);
+
+          if (isWatering) {
+
+            const check = document.createElement("div");
+
+            check.className = "day-label";
+            check.textContent = "摸土";
+
+            dayElement.appendChild(check);
+
+          }
+
+        } else if (isWatering) {
+
+          dayElement.classList.add("watering");
+
+          const icon = document.createElement("div");
+
+          icon.className = "day-icon";
+          icon.textContent = "💧";
+
+          dayElement.appendChild(icon);
+
+          const label = document.createElement("div");
+
+          label.className = "day-label";
+          label.textContent = "摸土";
+
+          dayElement.appendChild(label);
+
+        }
+
+        calendar.appendChild(dayElement);
+
+        currentDate.setDate(
+          currentDate.getDate() + 1
+        );
+
+      }
+
+    }
+
+    // ========================================
+    // 切換植物介紹頁面
+    // ========================================
+
     function showPage(pageId) {
+
       document.querySelectorAll(".page").forEach(page => {
         page.classList.remove("active");
       });
 
-      document.getElementById(pageId).classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.getElementById(pageId)
+        .classList.add("active");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
     }
+
+    // 初始載入日曆
+
+    generateCalendar();
+
   </script>
+
 </body>
 </html>
