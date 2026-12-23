@@ -889,16 +889,7 @@
 
           dayElement.appendChild(label);
 
-          if (isWatering) {
 
-            const check = document.createElement("div");
-
-            check.className = "day-label";
-            check.textContent = "摸土";
-
-            dayElement.appendChild(check);
-
-          }
 
         } else if (isWatering) {
 
@@ -910,13 +901,6 @@
           icon.textContent = "💧";
 
           dayElement.appendChild(icon);
-
-          const label = document.createElement("div");
-
-          label.className = "day-label";
-          label.textContent = "摸土";
-
-          dayElement.appendChild(label);
 
         }
 
